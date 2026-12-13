@@ -13,7 +13,7 @@
 
 h1.recallos-tagline {
   display: block !important;
-  white-space: nowrap;
+  white-space: normal;
   font-family: 'Mango Grotesque', Impact, sans-serif !important;
   font-size: clamp(28px, 10.5vw, 64px) !important;
   font-weight: 900 !important;
@@ -27,7 +27,7 @@ h1.recallos-tagline {
 
 h1.recallos-tagline > span {
   display: inline;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 h1.recallos-tagline .recallos-saved {
