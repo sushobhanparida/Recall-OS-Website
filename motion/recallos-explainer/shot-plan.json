@@ -1,0 +1,26 @@
+{
+  "project": "recallos-explainer",
+  "workflow": "motion-graphics",
+  "category": "webpage",
+  "duration": 10,
+  "fps": 30,
+  "dimensions": { "width": 1920, "height": 1080 },
+  "asset_needs": [],
+  "palette": {
+    "background": "#0d0c11",
+    "foreground": "#f4f2f8",
+    "muted": "#9993a6",
+    "accent": "#a78bfa",
+    "accentStrong": "#7c3aed"
+  },
+  "content": {
+    "subject": "An event screenshot moving through RecallOS",
+    "beats": [
+      { "start": 0, "end": 1.6, "action": "Capture a fictional Night Market event poster" },
+      { "start": 1.6, "end": 4, "action": "Scan and extract title, date, time and location" },
+      { "start": 4, "end": 6.5, "action": "Save the screenshot into an Events Stack" },
+      { "start": 6.5, "end": 9.2, "action": "Create a reminder from the extracted event details" },
+      { "start": 9.2, "end": 10, "action": "Fade to the opening background for a seamless loop" }
+    ]
+  }
+}

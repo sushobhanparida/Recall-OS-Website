@@ -1,0 +1,15 @@
+{
+  "duration": 10,
+  "maxStaticSec": 1.8,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#poster-card", "bySec": 0.8 },
+    { "kind": "before", "a": "#poster-card", "b": "#extract-panel" },
+    { "kind": "before", "a": "#extract-panel", "b": "#stack-panel" },
+    { "kind": "before", "a": "#stack-panel", "b": "#action-sheet" },
+    { "kind": "staysInFrame", "selector": "#poster-card" },
+    { "kind": "staysInFrame", "selector": "#extract-panel" },
+    { "kind": "staysInFrame", "selector": "#stack-panel" },
+    { "kind": "staysInFrame", "selector": "#action-sheet" },
+    { "kind": "keepsMoving", "withinSelector": "#scene" }
+  ]
+}

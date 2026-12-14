@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=560, height=690">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family:"Inter"; src:url("./assets/Inter-Regular.woff2") format("woff2"); font-weight:400; }
+      @font-face { font-family:"Inter"; src:url("./assets/Inter-Medium.woff2") format("woff2"); font-weight:500; }
+      * { box-sizing:border-box; }
+      html,body { width:560px; height:690px; margin:0; overflow:hidden; background:#0d0c11; }
+      body { font-family:"Inter",Arial,sans-serif; color:#f7f5fa; }
+      #root { position:relative; width:100%; height:100%; overflow:hidden; background:url("./assets/night-market-photo.png") center 46% / cover no-repeat; }
+      #root::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(8,7,12,.08) 24%,rgba(8,7,12,.42) 58%,rgba(8,7,12,.94) 100%); }
+      .source-label { position:absolute; z-index:1; top:30px; left:36px; display:flex; align-items:center; gap:9px; padding:9px 12px; border:1px solid rgba(255,255,255,.16); border-radius:999px; background:rgba(13,12,17,.72); color:#ddd6fe; font-size:13px; letter-spacing:.03em; }
+      .source-dot { width:7px; height:7px; border-radius:50%; background:#a78bfa; }
+      .copy { position:absolute; z-index:1; right:44px; bottom:42px; left:44px; }
+      .kicker { margin-bottom:12px; color:#c4b5fd; font-size:20px; letter-spacing:.08em; text-transform:uppercase; }
+      .title { max-width:430px; font-size:58px; font-weight:500; line-height:.98; letter-spacing:-.045em; }
+      .meta { display:flex; gap:24px; margin-top:28px; color:#d4cedd; font-size:18px; }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-d74q" id="root" data-composition-id="night-market-source" data-duration="1" data-width="560" data-height="690" data-fps="30">
+      <div data-hf-id="hf-6xgf" class="source-label"><span data-hf-id="hf-9too" class="source-dot"></span>Community event</div>
+      <div data-hf-id="hf-bdx3" class="copy">
+        <div data-hf-id="hf-d2ju" class="kicker">Saturday · 18 October</div>
+        <div data-hf-id="hf-sado" class="title">Night Market</div>
+        <div data-hf-id="hf-puvz" class="meta"><span data-hf-id="hf-oljm">7:30 PM</span><span data-hf-id="hf-povk">The Yard</span></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused:true });
+      tl.to({}, { duration:1 });
+      window.__timelines["night-market-source"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

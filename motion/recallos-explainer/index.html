@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family:"Inter"; src:url("./assets/Inter-Regular.woff2") format("woff2"); font-style:normal; font-weight:400; }
+      @font-face { font-family:"Inter"; src:url("./assets/Inter-Medium.woff2") format("woff2"); font-style:normal; font-weight:500; }
+      :root { --bg:#0d0c11; --panel:rgba(20,18,27,.94); --panel-deep:rgba(11,10,15,.96); --line:rgba(255,255,255,.12); --text:#f4f2f8; --muted:#aaa4b5; --accent:#a78bfa; --accent-strong:#7c3aed; }
+      * { box-sizing:border-box; }
+      html,body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--bg); }
+      body { font-family:"Inter",Arial,sans-serif; color:var(--text); }
+      #root { position:relative; width:100%; height:100%; overflow:hidden; background:var(--bg); }
+      .grid { position:absolute; inset:0; opacity:.25; background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px); background-size:80px 80px; mask-image:radial-gradient(circle at center,black 15%,transparent 72%); }
+      .scene { position:absolute; inset:70px 120px; }
+      .step-rail { position:absolute; top:0; right:0; left:0; display:flex; align-items:center; justify-content:center; gap:20px; }
+      .step { display:flex; flex:0 0 auto; align-items:center; gap:14px; padding:16px 26px 16px 16px; border:1px solid rgba(255,255,255,.08); border-radius:999px; background:rgba(13,12,17,.72); color:#948e9e; font-size:30px; line-height:1; white-space:nowrap; }
+      .step-dot { display:grid; width:40px; height:40px; flex:0 0 40px; place-items:center; border-radius:50%; background:rgba(255,255,255,.06); color:currentColor; font-size:18px; }
+      .stage { position:absolute; inset:102px 0 0; }
+      .poster-card,.extract-panel,.stack-panel,.action-sheet { position:absolute; border:1px solid var(--line); background:var(--panel); box-shadow:0 30px 80px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.04); }
+      .poster-card { top:34px; left:50%; width:560px; height:690px; margin-left:-280px; overflow:hidden; border-radius:34px; background:#17141f; }
+      .poster-art { position:absolute; inset:0; overflow:hidden; background:#15121c; }
+      .poster-source { display:block; width:100%; height:100%; object-fit:cover; }
+      .capture-corners { position:absolute; inset:20px; border:2px solid transparent; border-radius:27px; }
+      .capture-corners::before,.capture-corners::after { content:""; position:absolute; width:78px; height:78px; border-color:var(--accent); border-style:solid; }
+      .capture-corners::before { top:-2px; left:-2px; border-width:3px 0 0 3px; border-radius:22px 0 0; }
+      .capture-corners::after { right:-2px; bottom:-2px; border-width:0 3px 3px 0; border-radius:0 0 22px; }
+      .capture-pill,.success-pill { position:absolute; display:flex; align-items:center; gap:10px; padding:13px 18px; border:1px solid rgba(167,139,250,.34); border-radius:999px; background:rgba(17,15,24,.94); color:#ddd6fe; font-size:17px; box-shadow:0 16px 40px rgba(0,0,0,.32); }
+      .capture-pill { top:4px; left:50%; margin-left:-86px; }
+      .pill-check { display:grid; width:24px; height:24px; place-items:center; border-radius:50%; background:var(--accent-strong); font-size:14px; }
+      .scan-line { position:absolute; top:60px; right:26px; left:26px; height:3px; border-radius:999px; background:var(--accent); box-shadow:0 0 22px rgba(167,139,250,.88); }
+      .extract-panel { top:128px; right:40px; width:470px; padding:30px; border-radius:26px; background:var(--panel-deep); }
+      .panel-header { display:flex; align-items:center; gap:12px; margin-bottom:24px; color:#c4b5fd; font-size:17px; }
+      .panel-icon,.stack-icon,.action-icon { display:grid; width:38px; height:38px; place-items:center; border:1px solid rgba(167,139,250,.24); border-radius:12px; background:rgba(124,58,237,.14); }
+      svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+      .extract-item { margin-top:12px; padding:17px 18px; border:1px solid rgba(255,255,255,.09); border-radius:16px; background:rgba(255,255,255,.035); }
+      .extract-label { margin-bottom:7px; color:#aaa4b5; font-size:13px; text-transform:uppercase; }
+      .extract-value { color:#e7e3ed; font-size:20px; }
+      .stack-panel { top:116px; left:50%; width:470px; height:520px; margin-left:-235px; padding:30px; overflow:hidden; border-radius:28px; background:var(--panel-deep); }
+      .stack-heading { display:flex; align-items:center; justify-content:space-between; }
+      .stack-name { display:flex; align-items:center; gap:13px; font-size:24px; font-weight:500; }
+      .stack-count { padding:8px 12px; border-radius:999px; background:rgba(255,255,255,.06); color:var(--muted); font-size:15px; }
+      .stack-preview { position:absolute; right:32px; bottom:32px; left:32px; height:360px; }
+      .stack-card { position:absolute; inset:0; border:1px solid rgba(255,255,255,.1); border-radius:22px; background:#17141f; }
+      .stack-card:nth-child(1) { opacity:.35; }
+      .stack-card:nth-child(2) { opacity:.6; }
+      .stack-card:nth-child(3) { display:flex; align-items:flex-end; padding:24px; background:linear-gradient(180deg,rgba(8,7,12,.04) 26%,rgba(8,7,12,.9) 100%),url("./assets/night-market-screenshot.png") center 53% / cover no-repeat; }
+      .stack-card-title { font-size:27px; font-weight:500; }
+      .stack-card-meta { margin-top:8px; color:#a49dad; font-size:16px; }
+      .success-pill { bottom:48px; left:50%; margin-left:-103px; }
+      .action-sheet { top:130px; right:34px; width:500px; padding:32px; border-radius:28px; background:var(--panel-deep); }
+      .action-heading { margin-top:25px; font-size:31px; font-weight:500; letter-spacing:-.035em; }
+      .action-copy { margin-top:10px; color:var(--muted); font-size:18px; line-height:1.45; }
+      .reminder-row { display:flex; align-items:center; gap:14px; margin-top:28px; padding:18px; border:1px solid rgba(255,255,255,.09); border-radius:17px; background:rgba(255,255,255,.035); }
+      .calendar-date { display:grid; width:54px; height:58px; place-items:center; border-radius:13px; background:rgba(124,58,237,.18); color:#ddd6fe; font-size:20px; font-weight:500; }
+      .reminder-title { font-size:18px; }
+      .reminder-time { margin-top:5px; color:var(--muted); font-size:15px; }
+      .action-button { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; margin-top:22px; padding:17px 20px; border-radius:15px; background:var(--accent-strong); color:#fff; font-size:18px; font-weight:500; }
+      .action-confirmed { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px; border-radius:inherit; background:var(--panel-deep); text-align:center; }
+      .confirmed-mark { display:grid; width:72px; height:72px; place-items:center; border-radius:50%; background:var(--accent-strong); color:#fff; }
+      .confirmed-mark svg { width:32px; height:32px; }
+      .confirmed-title { margin-top:22px; font-size:30px; font-weight:500; }
+      .confirmed-copy { margin-top:9px; color:var(--muted); font-size:17px; }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-77tt" id="root" data-composition-id="recallos-workflow" data-start="0" data-duration="10" data-width="1920" data-height="1080" data-fps="30">
+      <div data-hf-id="hf-kxq8" class="grid"></div>
+      <div data-hf-id="hf-lmbi" class="scene" id="scene">
+        <div data-hf-id="hf-dcaa" class="step-rail" aria-label="RecallOS workflow">
+          <div data-hf-id="hf-csef" class="step" id="step-capture"><span data-hf-id="hf-ejt0" class="step-dot">1</span><span data-hf-id="hf-bkl9">Capture</span></div>
+          <div data-hf-id="hf-ykz9" class="step" id="step-understand"><span data-hf-id="hf-dcvx" class="step-dot">2</span><span data-hf-id="hf-ug1b">Understand</span></div>
+          <div data-hf-id="hf-3zo0" class="step" id="step-organize"><span data-hf-id="hf-dr6y" class="step-dot">3</span><span data-hf-id="hf-80zc">Organize</span></div>
+          <div data-hf-id="hf-t7o5" class="step" id="step-act"><span data-hf-id="hf-fqq3" class="step-dot">4</span><span data-hf-id="hf-1enr">Act</span></div>
+        </div>
+        <div data-hf-id="hf-tan6" class="stage">
+          <div data-hf-id="hf-43l0" class="stack-panel" id="stack-panel">
+            <div data-hf-id="hf-nsyh" class="stack-heading"><div data-hf-id="hf-svt9" class="stack-name"><span data-hf-id="hf-u5fb" class="stack-icon"><svg data-hf-id="hf-ulu9" viewBox="0 0 24 24"><path data-hf-id="hf-xave" d="m12 2 9 5-9 5-9-5 9-5Z" /><path data-hf-id="hf-mtao" d="m3 12 9 5 9-5" /><path data-hf-id="hf-gq3t" d="m3 17 9 5 9-5" /></svg></span>Events</div><span data-hf-id="hf-lycn" class="stack-count" id="stack-count">12 saved</span></div>
+            <div data-hf-id="hf-r56r" class="stack-preview"><div data-hf-id="hf-55k2" class="stack-card" id="stack-back-one"></div><div data-hf-id="hf-cjhg" class="stack-card" id="stack-back-two"></div><div data-hf-id="hf-ynch" class="stack-card" id="stack-front"><div data-hf-id="hf-yeow"><div data-hf-id="hf-uwvc" class="stack-card-title">Night Market</div><div data-hf-id="hf-4dd2" class="stack-card-meta">18 Oct · The Yard</div></div></div></div>
+          </div>
+          <div data-hf-id="hf-815u" class="poster-card" id="poster-card">
+            <div data-hf-id="hf-nqgf" class="poster-art"><img data-hf-id="hf-event-source" class="poster-source" src="./assets/night-market-screenshot.png" alt=""></div>
+            <div data-hf-id="hf-xk8c" class="capture-corners" id="capture-corners"></div><div data-hf-id="hf-9ef6" class="scan-line" id="scan-line"></div>
+          </div>
+          <div data-hf-id="hf-c5uk" class="capture-pill" id="capture-pill"><span data-hf-id="hf-ukj8" class="pill-check">✓</span>Screenshot captured</div>
+          <div data-hf-id="hf-wl4y" class="extract-panel" id="extract-panel">
+            <div data-hf-id="hf-sqmp" class="panel-header"><span data-hf-id="hf-ftcx" class="panel-icon"><svg data-hf-id="hf-1tol" viewBox="0 0 24 24"><path data-hf-id="hf-hbxy" d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3" /><path data-hf-id="hf-z0nt" d="M7 9h10M7 13h10M7 17h6" /></svg></span>Text recognized</div>
+            <div data-hf-id="hf-niyj" class="extract-item" id="extract-title"><div data-hf-id="hf-ff2q" class="extract-label">Event</div><div data-hf-id="hf-ihax" class="extract-value">Night Market</div></div>
+            <div data-hf-id="hf-51p7" class="extract-item" id="extract-date"><div data-hf-id="hf-zu89" class="extract-label">Date &amp; time</div><div data-hf-id="hf-bjtq" class="extract-value">18 October · 7:30 PM</div></div>
+            <div data-hf-id="hf-dj4a" class="extract-item" id="extract-location"><div data-hf-id="hf-b05p" class="extract-label">Location</div><div data-hf-id="hf-moci" class="extract-value">The Yard</div></div>
+          </div>
+          <div data-hf-id="hf-wt33" class="success-pill" id="success-pill"><span data-hf-id="hf-uiz0" class="pill-check">✓</span>Saved to Events</div>
+          <div data-hf-id="hf-keba" class="action-sheet" id="action-sheet">
+            <span data-hf-id="hf-9auj" class="action-icon action-base"><svg data-hf-id="hf-30lo" viewBox="0 0 24 24"><path data-hf-id="hf-qbnk" d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2Z" /><path data-hf-id="hf-g3h6" d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /></svg></span>
+            <div data-hf-id="hf-lbgc" class="action-heading action-base">Remember this event</div><div data-hf-id="hf-ithe" class="action-copy action-base">RecallOS found everything needed to turn this screenshot into a reminder.</div>
+            <div data-hf-id="hf-1aw1" class="reminder-row action-base"><div data-hf-id="hf-g3mm" class="calendar-date">18</div><div data-hf-id="hf-y7yw"><div data-hf-id="hf-ksfl" class="reminder-title">Night Market</div><div data-hf-id="hf-oalv" class="reminder-time">Saturday · 7:30 PM</div></div></div>
+            <div data-hf-id="hf-wbs6" class="action-button action-base" id="action-button"><svg data-hf-id="hf-2man" viewBox="0 0 24 24"><path data-hf-id="hf-1zsu" d="M12 5v14M5 12h14" /></svg>Create reminder</div>
+            <div data-hf-id="hf-w3s2" class="action-confirmed" id="action-confirmed"><span data-hf-id="hf-tqee" class="confirmed-mark"><svg data-hf-id="hf-3t7q" viewBox="0 0 24 24"><path data-hf-id="hf-kkun" d="m5 12 4 4L19 6" /></svg></span><div data-hf-id="hf-5qy0" class="confirmed-title">Reminder created</div><div data-hf-id="hf-su2v" class="confirmed-copy">Saturday, 18 October at 7:30 PM</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused:true, defaults:{ ease:"power3.out" } });
+      const inactiveStep = { color:"#948e9e", backgroundColor:"rgba(13,12,17,.72)", borderColor:"rgba(255,255,255,.08)" };
+      const activeStep = { color:"#ddd6fe", backgroundColor:"rgba(124,58,237,.14)", borderColor:"rgba(167,139,250,.4)" };
+      gsap.set(["#capture-pill","#extract-panel","#stack-panel","#success-pill","#action-sheet","#action-confirmed"],{ opacity:0 });
+      gsap.set("#capture-corners",{ opacity:0, scale:1.04 });
+      gsap.set("#scan-line",{ opacity:0, y:0 });
+      gsap.set(["#extract-title","#extract-date","#extract-location"],{ opacity:0, x:28 });
+      gsap.set(["#stack-back-one","#stack-back-two","#stack-front"],{ transformOrigin:"50% 100%" });
+      gsap.set("#stack-back-one",{ x:-18, y:-10, rotation:-4, scale:.95 });
+      gsap.set("#stack-back-two",{ x:18, y:-4, rotation:4, scale:.97 });
+      gsap.set("#poster-card",{ opacity:0, y:54, scale:.94 });
+      gsap.set("#scene",{ opacity:1 });
+      gsap.set(["#step-capture","#step-understand","#step-organize","#step-act"],inactiveStep);
+      tl.addLabel("capture",0)
+        .to("#step-capture",{ ...activeStep, duration:.28 },.05)
+        .to("#poster-card",{ opacity:1, y:0, scale:1, duration:.72 },.08)
+        .to("#capture-corners",{ opacity:1, scale:1, duration:.32 },.55)
+        .fromTo("#capture-pill",{ opacity:0, y:-18, scale:.96 },{ opacity:1, y:0, scale:1, duration:.36 },.82)
+        .to("#capture-corners",{ opacity:0, duration:.28 },1.32)
+        .addLabel("understand",1.55)
+        .to("#step-capture",{ ...inactiveStep, duration:.24 },"understand")
+        .to("#step-understand",{ ...activeStep, duration:.24 },"understand")
+        .to("#capture-pill",{ opacity:0, y:-12, duration:.22 },"understand")
+        .to("#poster-card",{ x:-360, scale:.82, duration:.68 },"understand+=0.08")
+        .fromTo("#extract-panel",{ opacity:0, x:55 },{ opacity:1, x:0, duration:.58 },"understand+=0.24")
+        .set("#scan-line",{ opacity:1, y:0 },"understand+=0.12")
+        .to("#scan-line",{ y:540, duration:1.25, ease:"power1.inOut" },"understand+=0.18")
+        .to("#scan-line",{ opacity:0, duration:.16 },"understand+=1.34")
+        .to("#extract-title",{ opacity:1, x:0, duration:.34 },"understand+=0.56")
+        .to("#extract-date",{ opacity:1, x:0, duration:.34 },"understand+=0.88")
+        .to("#extract-location",{ opacity:1, x:0, duration:.34 },"understand+=1.2")
+        .addLabel("organize",4)
+        .to("#step-understand",{ ...inactiveStep, duration:.24 },"organize")
+        .to("#step-organize",{ ...activeStep, duration:.24 },"organize")
+        .to("#extract-panel",{ opacity:0, x:34, duration:.34 },"organize")
+        .fromTo("#stack-panel",{ opacity:0, x:-40 },{ opacity:1, x:0, duration:.5 },"organize+=0.12")
+        .to("#poster-card",{ x:-390, y:124, scale:.54, opacity:0, duration:.72 },"organize+=0.06")
+        .fromTo("#stack-front",{ y:50, opacity:0, scale:.9 },{ y:0, opacity:1, scale:1, duration:.52 },"organize+=0.5")
+        .fromTo("#success-pill",{ opacity:0, y:16, scale:.95 },{ opacity:1, y:0, scale:1, duration:.38 },"organize+=1.02")
+        .set("#stack-count",{ innerText:"13 saved" },"organize+=1.12")
+        .addLabel("act",6.35)
+        .to("#step-organize",{ ...inactiveStep, duration:.24 },"act")
+        .to("#step-act",{ ...activeStep, duration:.24 },"act")
+        .to("#success-pill",{ opacity:0, y:12, duration:.24 },"act")
+        .to("#stack-panel",{ x:-430, scale:.9, duration:.58 },"act+=0.04")
+        .fromTo("#action-sheet",{ opacity:0, x:52 },{ opacity:1, x:0, duration:.55 },"act+=0.2")
+        .to(".action-base",{ opacity:0, duration:.18 },"act+=1.55")
+        .fromTo("#action-confirmed",{ opacity:0, scale:.98 },{ opacity:1, scale:1, duration:.38 },"act+=1.76")
+        .fromTo(".confirmed-mark",{ scale:.7 },{ scale:1, duration:.4, ease:"back.out(1.8)" },"act+=1.82")
+        .addLabel("outro",9.2)
+        .to("#scene",{ opacity:0, duration:.58, ease:"power2.inOut" },"outro")
+        .to(".grid",{ opacity:.16, duration:.58, ease:"power2.inOut" },"outro");
+      window.__timelines["recallos-workflow"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
