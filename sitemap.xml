@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://recallos.in/</loc>
-  </url>
+  <url><loc>https://recallos.in/</loc></url>
+  <url><loc>https://recallos.in/vs/pool/</loc></url>
+  <url><loc>https://recallos.in/vs/fabric/</loc></url>
+  <url><loc>https://recallos.in/vs/raindrop/</loc></url>
+  <url><loc>https://recallos.in/vs/mymind/</loc></url>
+  <url><loc>https://recallos.in/use-cases/organize-screenshots/</loc></url>
+  <url><loc>https://recallos.in/use-cases/trips/</loc></url>
+  <url><loc>https://recallos.in/use-cases/products/</loc></url>
+  <url><loc>https://recallos.in/privacy.html</loc></url>
+  <url><loc>https://recallos.in/terms.html</loc></url>
 </urlset>
