@@ -16,9 +16,8 @@ h1.recallos-tagline {
   white-space: normal;
   font-family: 'Mango Grotesque', Impact, sans-serif !important;
   font-size: clamp(28px, 10.5vw, 64px) !important;
-  font-weight: 900 !important;
-  -webkit-text-stroke: .5px currentColor;
-  paint-order: stroke fill;
+  /* 600 is the only weight this face ships; 900 rendered as a faux bold. */
+  font-weight: 600 !important;
   line-height: 1.02 !important;
   letter-spacing: normal !important;
   text-align: center !important;
