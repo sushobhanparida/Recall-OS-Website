@@ -122,8 +122,10 @@
     </style>
     <!-- End of headEnd -->
   <link rel="stylesheet" href="/hero-brand-display.css">
+  <style>.recallos-skip-link{position:absolute;left:16px;top:-64px;z-index:100;background:#7c3aed;color:#fff;padding:8px 12px;border-radius:8px;font:700 14px/1.5 Inter,Arial,sans-serif;text-decoration:none}.recallos-skip-link:focus{top:12px}.recallos-skip-link:focus-visible{outline:2px solid #fff;outline-offset:2px}</style>
 </head>
 <body>
+<a class="recallos-skip-link" href="#main">Skip to content</a>
 	<!-- Start of bodyStart -->
     
     <!-- End of bodyStart -->
@@ -217,13 +219,14 @@
     })();
     </script>
     <!-- End of bodyEnd -->
-<style>.recallos-footer-link{display:inline-flex;align-items:center;min-height:44px;color:#aaa;text-decoration:none;font:15px/24px Inter,Arial,sans-serif}.recallos-footer-link:hover{color:#f5f5f5}footer a[href^="https://x.com/"],footer a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:44px}.recallos-footer-link:focus-visible{outline:2px solid #a78bfa;outline-offset:3px}</style>
+<style>.recallos-footer-link{display:inline-flex;align-items:center;min-height:44px;color:#aaa;text-decoration:none;font:15px/24px Inter,Arial,sans-serif}.recallos-footer-link:hover{color:#f5f5f5}footer .framer-rkf474{gap:0 24px!important}footer .framer-1g7dq8f{display:none!important}footer .framer-rkf474>div{margin:0!important}footer a[href^="https://x.com/"],footer a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:44px}.recallos-footer-link:focus-visible{outline:2px solid #a78bfa;outline-offset:3px}</style>
 <script>
 (function(){
   var t=0;
   function sync(){
+    var mn=document.getElementById("main"); if(mn&&!mn.hasAttribute("tabindex"))mn.setAttribute("tabindex","-1");
     document.querySelectorAll("footer .framer-rkf474").forEach(function(row){
-      if(!row.querySelector(".recallos-footer-link"))row.insertAdjacentHTML("afterbegin",'<a class="recallos-footer-link" href="/">Home</a><a class="recallos-footer-link" href="/#compare">Compare apps</a><a class="recallos-footer-link" href="/#recallos-second-brain">Use cases</a><a class="recallos-footer-link" href="/privacy.html">Privacy Policy</a><a class="recallos-footer-link" href="/terms.html">Terms</a>');
+      if(!row.querySelector(".recallos-footer-link"))row.insertAdjacentHTML("afterbegin",'<a class="recallos-footer-link" href="/">Home</a><a class="recallos-footer-link" href="/#compare">Compare</a><a class="recallos-footer-link" href="/#recallos-second-brain">Use cases</a><a class="recallos-footer-link" href="/privacy.html">Privacy Policy</a><a class="recallos-footer-link" href="/terms.html">Terms</a>');
     });
   }
   new MutationObserver(function(){clearTimeout(t);t=setTimeout(sync,100)}).observe(document.body,{childList:true,subtree:true});
