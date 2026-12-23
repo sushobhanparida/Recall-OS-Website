@@ -1,0 +1,19 @@
+/* Shared display type: the heading face used on every RecallOS page. */
+@font-face {
+  font-family: "Mango Grotesque";
+  src: url("/assets/fonts/MangoGrotesque-SemiBold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+h1, h1 * {
+  font-family: "Mango Grotesque", Impact, sans-serif !important;
+  /* 600 is the only weight this face ships; 900 renders as a faux bold. */
+  font-weight: 600 !important;
+  letter-spacing: normal !important;
+  line-height: 1.05 !important;
+}
+
+/* Framer redraws its old logo on hydration, so the app icon is painted over its box. */
+.framer-X446R.framer-6r6bqx { background: url("/assets/brand/recallos-icon.svg") center / contain no-repeat; }
+.framer-X446R.framer-6r6bqx > * { display: none !important; }
