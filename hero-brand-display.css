@@ -13,3 +13,7 @@ h1, h1 * {
   letter-spacing: normal !important;
   line-height: 1.05 !important;
 }
+
+/* Framer redraws its old logo on hydration, so the app icon is painted over its box. */
+.framer-X446R.framer-6r6bqx { background: url("/assets/brand/recallos-icon.svg") center / contain no-repeat; }
+.framer-X446R.framer-6r6bqx > * { display: none !important; }

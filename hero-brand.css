@@ -165,3 +165,10 @@ h3, h4, h5, h6,
 #recallos-second-brain .rsb-card b {
   font-size: 24px !important;
 }
+
+/* Framer redraws its old logo on hydration, so the app icon is painted over its box. */
+.framer-X446R.framer-6r6bqx { background: url("/assets/brand/recallos-icon.svg") center / contain no-repeat; }
+.framer-X446R.framer-6r6bqx > * { display: none !important; }
+
+/* The app's accent button gradient. */
+#waitlist-form button { background-image: linear-gradient(#8b52ef, #7c3aed 35%) !important; }
